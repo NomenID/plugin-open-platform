@@ -30,6 +30,7 @@ class Plugin
         Plugins::route('POST', $base . '/profile', [Controller::class, 'updateProfile'], ['auth']);
 
         Plugins::route('POST', '/admin/developers/{id}/toggle', [AdminPage::class, 'toggleStatus'], ['admin']);
+        Plugins::route('POST', '/admin/developers/{id}/quota', [AdminPage::class, 'updateQuota'], ['admin']);
 
         Nav::add('open-platform', [
             'label'   => 'Open Platform',

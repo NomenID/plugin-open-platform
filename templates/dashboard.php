@@ -75,6 +75,6 @@
             </tbody>
         </table>
         <?php endif; ?>
-        <p class="portal-hint"><?= t('Each developer can create up to 10 apps') ?>（<?= count($apps) ?> / <?= (int)$maxApps ?>）</p>
+        <p class="portal-hint"><?= t('{:count} / {:max} apps', ['count' => count($apps), 'max' => (int)$maxApps]) ?></p>
     </section>
 </div>

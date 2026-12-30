@@ -44,12 +44,13 @@ Open Platform 是独立项目，不属于 Nomen 本体，按 Apache-2.0 单独�
 |---|---|---|
 | GET | `/admin/developers` | 开发者列表（`adminPages` 注册） |
 | POST | `/admin/developers/{id}/toggle` | 启用/停用开发者 |
+| POST | `/admin/developers/{id}/quota` | 调整开发者的应用配额 |
 
 ## 数据
 
 用的是核心表：
 
-- `developers`：开发者身份，`user_id` 唯一，`status = 0` 表示停用。
+- `developers`：开发者身份，`user_id` 唯一，`status = 0` 表示停用，`max_apps` 是应用配额（默认 15）。
 - `oauth_clients`：应用，`developer_id` 指向开发者；管理员建的应用 `developer_id` 为空、`owner_id` 是管理员。
 - `user_authorizations`、`oauth_access_tokens`、`oauth_refresh_tokens`：授权和令牌，重置密钥时作废。
 
@@ -57,7 +58,7 @@ Open Platform 是独立项目，不属于 Nomen 本体，按 Apache-2.0 单独�
 
 ## 规则
 
-- 一个开发者最多 10 个应用；注册开发者每小时 1 次，建应用每分钟 1 次，重置密钥每小时 3 次。
+- 一个开发者默认最多 15 个应用，后台「开发者」页可以为每个开发者调整配额；注册开发者每小时 1 次，建应用每分钟 1 次，重置密钥每小时 3 次。
 - 公共客户端不显示重置密钥，强制 PKCE。
 - Client Secret 只显示一次，存哈希；重置后旧 Token 全部作废。
 - 应用图标用 `IconUpload::store()`，裁成 135×135，存 `public/assets/develops/`。

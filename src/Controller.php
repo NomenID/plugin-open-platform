@@ -14,7 +14,7 @@ use Nomen\Src\{ActivityLog, Brand, Csrf, Database, IconUpload, OAuthClients, Plu
 
 class Controller
 {
-    private const MAX_APPS = 10;
+    public const DEFAULT_MAX_APPS = 15;
 
     public static function base(): string
     {
@@ -24,6 +24,13 @@ class Controller
     public static function isDeveloper(int $userId): bool
     {
         return self::getDeveloper($userId) !== null;
+    }
+
+    public static function maxApps(array $developer): int
+    {
+        $max = (int)($developer['max_apps'] ?? self::DEFAULT_MAX_APPS);
+
+        return $max > 0 ? $max : self::DEFAULT_MAX_APPS;
     }
 
     public static function getDeveloper(int $userId): ?array
@@ -133,7 +140,7 @@ class Controller
             'apps'        => OAuthClients::all((int)$developer['id']),
             'totalUsers'  => OAuthClients::authorizedUserCount((int)$developer['id']),
             'activeTokens'=> OAuthClients::activeTokenCount((int)$developer['id']),
-            'maxApps'     => self::MAX_APPS,
+            'maxApps'     => self::maxApps($developer),
             'error'       => (string)(Session::getFlash('error') ?: ''),
             'success'     => (string)(Session::getFlash('success') ?: ''),
         ]);
@@ -163,9 +170,10 @@ class Controller
             Response::redirect(self::base() . '/apps/create');
         }
 
+        $maxApps = self::maxApps($developer);
         $count = count(OAuthClients::all((int)$developer['id']));
-        if ($count >= self::MAX_APPS) {
-            Session::flash('error', t('Each developer can create up to 10 apps'));
+        if ($count >= $maxApps) {
+            Session::flash('error', t('You can create up to {:max} apps', ['max' => $maxApps]));
             Response::redirect(self::base() . '/apps/create');
         }
 

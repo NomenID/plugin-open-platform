@@ -1,13 +1,13 @@
 {
     "name": "Open Platform",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "description": "Developer portal: register developers, self-manage OAuth apps",
     "license": "Apache-2.0",
     "author": [
         "Yunyun (Wang Yaoze)"
     ],
     "requires": {
-        "Nomen": ">=1.0"
+        "Nomen": ">=1.21.0"
     },
     "autoload": {
         "Nomen\\Plugin\\OpenPlatform\\": "src/"
